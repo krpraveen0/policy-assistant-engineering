@@ -1,0 +1,10 @@
+[
+  {"source":"D-001","topic":"duration","audience":"intro","effective":"2027-01-01","title":"Intro workshop duration","text":"Intro workshop runs for 90 minutes."},
+  {"source":"D-002","topic":"duration","audience":"advanced","effective":"2027-01-01","title":"Advanced workshop duration","text":"Advanced workshop runs for 120 minutes."},
+  {"source":"D-003","topic":"duration","audience":"advanced","effective":"2027-01-15","title":"Advanced workshop duration update","text":"Advanced workshop runs for 105 minutes.","replaces":["D-002"]},
+  {"source":"D-004","topic":"duration","audience":"partner","effective":"2027-01-10","title":"Partner workshop duration","text":"Partner workshop runs for 60 minutes."},
+  {"source":"D-005","topic":"duration","audience":"partner","effective":"2027-01-11","title":"Partner workshop duration update","text":"Partner workshop runs for 75 minutes."},
+  {"source":"P-001","topic":"preparation","audience":"onsite","effective":"2027-01-01","title":"Onsite preparation","text":"Bring a laptop for the in-person workshop."},
+  {"source":"P-002","topic":"preparation","audience":"remote","effective":"2027-01-01","title":"Remote preparation","text":"Open the shared exercise before joining."},
+  {"source":"F-001","topic":"materials","audience":"*","effective":"2027-01-01","title":"Workshop materials","text":"The exercise guide is shared after the session."}
+]
