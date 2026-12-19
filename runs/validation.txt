@@ -1,0 +1,110 @@
+Python 3.12.16
+test_all_candidate_cases_pass (test_policy_lab.PolicyLabTests.test_all_candidate_cases_pass) ... ok
+test_bad_replacement_is_rejected (test_policy_lab.PolicyLabTests.test_bad_replacement_is_rejected) ... ok
+test_benchmark_detects_expected_baseline_failures (test_policy_lab.PolicyLabTests.test_benchmark_detects_expected_baseline_failures) ... ok
+test_correct_text_from_wrong_source_fails (test_policy_lab.PolicyLabTests.test_correct_text_from_wrong_source_fails) ... ok
+test_no_rule_yet_effective (test_policy_lab.PolicyLabTests.test_no_rule_yet_effective) ... ok
+test_no_token_match (test_policy_lab.PolicyLabTests.test_no_token_match) ... ok
+test_retrieval_keeps_both_versions (test_policy_lab.PolicyLabTests.test_retrieval_keeps_both_versions) ... ok
+test_retrieval_limit (test_policy_lab.PolicyLabTests.test_retrieval_limit) ... ok
+test_rule_effective_on_its_start_date (test_policy_lab.PolicyLabTests.test_rule_effective_on_its_start_date) ... ok
+test_unknown_audience_never_uses_another_tracks_rule (test_policy_lab.PolicyLabTests.test_unknown_audience_never_uses_another_tracks_rule) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
+
+$ python -m policy_lab ground "advanced workshop duration" --limit 2
+{
+  "status": "evidence",
+  "excerpts": [
+    {
+      "source": "D-002",
+      "scope": "advanced",
+      "effective": "2027-01-01",
+      "score": 3,
+      "text": "Advanced workshop runs for 120 minutes."
+    },
+    {
+      "source": "D-003",
+      "scope": "advanced",
+      "effective": "2027-01-15",
+      "score": 3,
+      "text": "Advanced workshop runs for 105 minutes."
+    }
+  ]
+}
+
+$ python -m policy_lab ground "parking reimbursement" --limit 2
+{
+  "status": "no_evidence",
+  "excerpts": []
+}
+
+$ python -m policy_lab ground "workshop parking reimbursement" --limit 2
+{
+  "status": "evidence",
+  "excerpts": [
+    {
+      "source": "D-001",
+      "scope": "intro",
+      "effective": "2027-01-01",
+      "score": 1,
+      "text": "Intro workshop runs for 90 minutes."
+    },
+    {
+      "source": "D-002",
+      "scope": "advanced",
+      "effective": "2027-01-01",
+      "score": 1,
+      "text": "Advanced workshop runs for 120 minutes."
+    }
+  ]
+}
+
+$ python -m policy_lab evaluate
+baseline  intro_duration            PASS
+baseline  before_update             FAIL evidence,content
+baseline  after_update              FAIL evidence,content
+baseline  missing_track             FAIL status,evidence,content
+baseline  competing_sources         FAIL status,evidence,content
+baseline  onsite_preparation        PASS
+baseline  materials_without_track   PASS
+baseline  unsupported_certificates  FAIL content
+baseline: 3/8 passed
+candidate intro_duration            PASS
+candidate before_update             PASS
+candidate after_update              PASS
+candidate missing_track             PASS
+candidate competing_sources         PASS
+candidate onsite_preparation        PASS
+candidate materials_without_track   PASS
+candidate unsupported_certificates  PASS
+candidate: 8/8 passed
+
+$ python -m policy_lab review duration --as-of 2027-01-20
+{
+  "status": "clarify",
+  "message": "Which workshop track or attendance mode applies?",
+  "evidence": []
+}
+
+$ python -m policy_lab review duration --audience advanced --as-of 2027-01-20
+{
+  "status": "answer",
+  "message": "Advanced workshop runs for 105 minutes.",
+  "evidence": [
+    "D-003"
+  ]
+}
+
+$ python -m policy_lab review duration --audience partner --as-of 2027-01-20
+{
+  "status": "escalate",
+  "message": "Policy sources disagree or lack an explicit precedence rule.",
+  "evidence": [
+    "D-004",
+    "D-005"
+  ]
+}
