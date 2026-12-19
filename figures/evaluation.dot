@@ -1,0 +1,16 @@
+digraph evaluation {
+  graph [rankdir=TB, bgcolor="#f8fbfa", pad=0.26, nodesep=0.36, ranksep=0.40, fontname="DejaVu Sans", fontcolor="#153143", label="One dataset, two behaviors, one scorer", labelloc=t, fontsize=20]
+  node [shape=box, style=rounded, color="#58737a", fontname="DejaVu Sans", fontsize=15, fontcolor="#153143", margin="0.16,0.10"]
+  edge [color="#58737a", arrowsize=0.8]
+  cases [label="Eight fixed cases"]
+  baseline [label="First match"]
+  candidate [label="Explicit rule resolution"]
+  score [label="Check status, source IDs, and content", style="rounded,filled", fillcolor="#e0f3ed"]
+  diff [label="Report each failing check"]
+  {rank=same; baseline; candidate}
+  cases -> baseline
+  cases -> candidate
+  baseline -> score
+  candidate -> score
+  score -> diff
+}
