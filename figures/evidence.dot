@@ -1,0 +1,16 @@
+digraph evidence {
+  graph [rankdir=TB, bgcolor="#f8fbfa", pad=0.26, nodesep=0.3, ranksep=0.42, fontname="DejaVu Sans", fontcolor="#153143", label="Evidence retrieval and policy resolution", labelloc=t, fontsize=20]
+  node [shape=box, style=rounded, color="#58737a", fontname="DejaVu Sans", fontsize=15, fontcolor="#153143", margin="0.16,0.10"]
+  edge [color="#58737a", arrowsize=0.8, fontname="DejaVu Sans", fontsize=13]
+  request [label="Workshop question"]
+  retrieval [label="Retrieve matching excerpts"]
+  inputs [label="Collect topic, audience\nand effective date"]
+  evidence [label="Return source IDs and excerpts", style="rounded,filled", fillcolor="#e0f3ed"]
+  policy [label="Resolve applicable rule", style="rounded,filled", fillcolor="#e0f3ed"]
+  {rank=same; retrieval; inputs}
+  {rank=same; evidence; policy}
+  request -> retrieval
+  request -> inputs
+  retrieval -> evidence
+  inputs -> policy
+}
