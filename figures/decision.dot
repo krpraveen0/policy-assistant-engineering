@@ -1,0 +1,17 @@
+digraph decision {
+  graph [rankdir=TB, bgcolor="#f8fbfa", pad=0.24, nodesep=0.35, ranksep=0.49, fontname="DejaVu Sans", fontcolor="#153143", label="Policy decisions have three explicit outcomes", labelloc=t, fontsize=20]
+  node [shape=box, style=rounded, color="#58737a", fontname="DejaVu Sans", fontsize=15, fontcolor="#153143", margin="0.15,0.10"]
+  edge [color="#58737a", arrowsize=0.8, fontname="DejaVu Sans", fontsize=12]
+  r [label="Check topic, date, and audience"]
+  c [label="Clarify\nAsk for required context"]
+  m [label="Apply scope and replacements"]
+  a [label="Answer\nReturn the surviving source", style="rounded,filled", fillcolor="#e0f3ed"]
+  e [label="Escalate\nRecord the policy gap or conflict", style="rounded,filled", fillcolor="#f6ece0"]
+  {rank=same; c; m}
+  {rank=same; a; e}
+  r -> c [label="scope missing"]
+  r -> m [label="context present"]
+  r -> e [label="no effective source"]
+  m -> a [label="one rule"]
+  m -> e [label="zero or multiple"]
+}
