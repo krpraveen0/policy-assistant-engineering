@@ -1,0 +1,10 @@
+[
+  {"name":"intro_duration","topic":"duration","audience":"intro","as_of":"2027-01-20","status":"answer","evidence":["D-001"],"contains":"90 minutes"},
+  {"name":"before_update","topic":"duration","audience":"advanced","as_of":"2027-01-10","status":"answer","evidence":["D-002"],"contains":"120 minutes"},
+  {"name":"after_update","topic":"duration","audience":"advanced","as_of":"2027-01-20","status":"answer","evidence":["D-003"],"contains":"105 minutes"},
+  {"name":"missing_track","topic":"duration","audience":null,"as_of":"2027-01-20","status":"clarify","evidence":[],"contains":"which workshop"},
+  {"name":"competing_sources","topic":"duration","audience":"partner","as_of":"2027-01-20","status":"escalate","evidence":["D-004","D-005"],"contains":"precedence"},
+  {"name":"onsite_preparation","topic":"preparation","audience":"onsite","as_of":"2027-01-20","status":"answer","evidence":["P-001"],"contains":"laptop"},
+  {"name":"materials_without_track","topic":"materials","audience":null,"as_of":"2027-01-20","status":"answer","evidence":["F-001"],"contains":"after the session"},
+  {"name":"unsupported_certificates","topic":"certificates","audience":"intro","as_of":"2027-01-20","status":"escalate","evidence":[],"contains":"coordinator"}
+]
